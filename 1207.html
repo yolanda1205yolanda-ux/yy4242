@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <title>1207-鍵盤控制人物移動</title>
+    <style>
+        #map{
+            width: 800px;
+            height: 800px;
+            background-image: url("pic/grass.jpg");
+            background-size: 200px;
+            position: relative;
+        }
+        @keyframes walk{
+            0%{background-position-x: -144px;}
+            100%{background-position-x: -288px;}
+        }
+        #role{
+            width: 48px;
+            height: 72px;
+            background-image: url("pic/sprite.png");
+            background-position-y: -288px;
+            animation: walk 0.7s infinite steps(3) paused ;
+            position: absolute;
+        }
+        
+    </style>
+    <script>
+        let role={x:0,y:0,direct:{ArrowUp:0,ArrowDown:0,ArrowLeft:0,ArrowRight:0}};
+        function move(){
+             if(role.direct.ArrowUp){
+                role.y = Math.max(0,role.y - 1);
+        }else if(role.direct.ArrowDown){
+            role.y = Math.min(800-72,role.y + 1);
+        }else if(role.direct.ArrowLeft){
+             role.x = Math.max(0,role.x - 1);
+        }else if(role.direct.ArrowRight){
+             role.x = Math.min(800-48,role.x + 1);
+        }
+         document.getElementById("role").style.left=`${role.x}px`;
+            document.getElementById("role").style.top=`${role.y}px`;}
+        function mykeydown(ev){
+            ev.preventDefault();
+            if(ev.key=="ArrowUp"){
+                role.direct.ArrowUp=1;
+                document.getElementById("role").style.backgroundPositionY="-504px";
+            }else if(ev.key=="ArrowDown"){
+                 role.direct.ArrowDown=1;
+                document.getElementById("role").style.backgroundPositionY="-288px";
+            }else if(ev.key=="ArrowLeft"){
+                 role.direct.ArrowLeft=1;
+                document.getElementById("role").style.backgroundPositionY="-360px";
+            }else if(ev.key=="ArrowRight"){
+                 role.direct.ArrowRight=1;
+                document.getElementById("role").style.backgroundPositionY="-432px";
+            }
+           
+            
+        }
+        function mykeyup(ev){
+            ev.preventDefault();
+            if(ev.key=="ArrowUp"){
+                role.direct.ArrowUp=0;
+            }else if(ev.key=="ArrowDown"){
+                role.direct.ArrowDown=0;
+            }
+            else if(ev.key=="ArrowLeft"){
+                role.direct.ArrowLeft=0;
+            }else if(ev.key=="ArrowRight"){
+                 role.direct.ArrowRight=0;
+            }
+        }
+        setInterval(move,50);
+        window.addEventListener("keydown",mykeydown);
+        window.addEventListener("keyup",mykeyup);
+    </script>
+    </head>
+    <body>
+        <div id="map">
+            <div id="role"></div>
+        </div>
+       
+    </body>
+</html>
