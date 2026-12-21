@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>小遊戲</title>
+         <style>
+   #background{
+    width: 500px;
+    height: 500px;
+    background-image: linear-gradient( rgb(235, 117, 117),rgb(126, 109, 219)) ;
+        border: 5px solid black;
+       
+        padding:10px 50px 30px;
+        box-sizing: content-box;
+        margin-bottom: 20px;
+   }
+   #game{
+    width: 400px;
+    height: 400px;
+   background-color: lightgrey;
+        border: 5px solid black;
+       
+        padding:10px 50px 30px;
+        box-sizing: content-box;
+        margin-bottom: 20px;
+   
+    margin-top: -540px;
+    margin-left: 50px;
+   }
+   #gem{
+    width:50px;
+    height:50px;
+    background: pink;
+    margin-left: 55px;
+    margin-top: -465px;
+   }
+  #timebar{
+                width: 602px;
+                height: 20px;
+                background-color: green;
+            }
+
+
+    
+
+   </style>
+   <script>
+    function getElm(id){
+                return document.getElementById(id);
+            }
+    function game_start(){
+                game_init();
+                setInterval(()=>{
+                    game_time_ms-=100;
+                    getElm("timebar").style.width=`${game_time_ms/100}px`;
+                    if(game_time_ms<=0)game_stop()},100);}
+    function game_stop(){
+                if(!game_playing)return;
+                game_playing=false;
+                clearInterval(target_timer);
+                clearInterval(game_timer);
+                getElm("bgm").pause();
+            }
+   </script>
+    </head>
+    <body>
+        
+         <h1>　　　　　　　　消消樂</h1>
+         <div id="timebar"></div> 
+    <div id="background"></div>
+     <button onclick="game_start();">遊戲開始</button>
+    <button onclick="game_stop();">遊戲結束</button>
+    <div id="game"></div>
+    <div id="gem"></div>
+   
+    </body>
+</html>
