@@ -23,16 +23,18 @@
         box-sizing: content-box;
         margin-bottom: 20px;
    
-    margin-top: -540px;
-    margin-left: 50px;
+   margin-top: -540px; 
+   margin-left: 50px; 
+     
    }
    #gem{
     width:50px;
     height:50px;
     background: pink;
-    margin-left: 55px;
-    margin-top: -465px;
+    
+    position: absolute;
    }
+   
   #timebar{
                 width: 602px;
                 height: 20px;
@@ -47,12 +49,20 @@
     function getElm(id){
                 return document.getElementById(id);
             }
-    function game_start(){
+        
+               
+  function game_start(){
                 game_init();
+                
                 setInterval(()=>{
                     game_time_ms-=100;
                     getElm("timebar").style.width=`${game_time_ms/100}px`;
-                    if(game_time_ms<=0)game_stop()},100);}
+                    if(game_time_ms<=0)game_stop();
+
+                },100);
+                target_timer=setInterval(newTarget,1000);
+                getElm("bgm").play();
+            }
     function game_stop(){
                 if(!game_playing)return;
                 game_playing=false;
@@ -60,6 +70,17 @@
                 clearInterval(game_timer);
                 getElm("bgm").pause();
             }
+       function game_start(){
+        for(let i =0;i>64;i=i+1){
+            id("gem")
+        }
+       }
+
+
+    
+
+   
+         
    </script>
     </head>
     <body>
@@ -69,8 +90,11 @@
     <div id="background"></div>
      <button onclick="game_start();">遊戲開始</button>
     <button onclick="game_stop();">遊戲結束</button>
-    <div id="game"></div>
-    <div id="gem"></div>
+    
+  <div id="game"></div>
+  <div id="gem"></div>
+  <div id="gem0"></div>
+    
    
     </body>
 </html>
